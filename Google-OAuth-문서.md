@@ -55,7 +55,7 @@ deleteCookie() : accessToken 삭제 시 사용
 <br>
 
 ## 4. api
-- axios interceptor를 활용하여 header에 accessToken 추가
+- axios interceptor를 활용하여 header에 accessToken 추가한다
 ```javascript
 instance.interceptors.request.use(
   (config) => {
@@ -70,7 +70,7 @@ instance.interceptors.request.use(
   },
 );
 ```
-- axios interceptor를 활용하여 response status가 401이고 인증 토큰이 있을 때 재발급 `(401 Unauthorized : 만료되었거나 올바르지 않은 토큰 형식)`
+- axios interceptor를 활용하여 response status가 401이고 인증 토큰이 있을 때 재발급한다 `(401 Unauthorized : 만료되었거나 올바르지 않은 토큰 형식)`
 ```javascript
   if (error.response.status === 401 && !!getCookie('accessToken')) {
 
