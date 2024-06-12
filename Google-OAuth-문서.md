@@ -80,3 +80,13 @@ instance.interceptors.request.use(
 <br>
 
 ## 5. user 데이터
+- react-query를 이용하여 user 데이터를 가져온다
+```javascript
+const useUserQuery = () => {
+  const query = useQuery({
+    queryKey: [`userInfo`],
+    queryFn: async () => await userRequest.FetchUserData(),
+  });
+  return query;
+};
+```
