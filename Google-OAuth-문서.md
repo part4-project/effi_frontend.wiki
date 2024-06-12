@@ -70,7 +70,8 @@ instance.interceptors.request.use(
   },
 );
 ```
-- axios interceptor를 활용하여 response status가 401이고 accessToken이 있을 때 로그인 페이지로 이동한다 `(401 Unauthorized : 만료되었거나 올바르지 않은 토큰 형식)`
+- axios interceptor를 활용하여 response status가 401이고 accessToken이 있을 때 로그인 페이지로 이동한다 
+`(401 Unauthorized : 만료되었거나 올바르지 않은 토큰 형식)`
 ```javascript
     if (error.response.status === 401) {
       window.location.href = '/login';
