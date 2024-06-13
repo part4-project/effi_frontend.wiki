@@ -95,14 +95,6 @@ instance.interceptors.request.use(
 ## 5. user 데이터
 - react-query를 이용하여 user 데이터를 가져온다
 ```javascript
-const useUserQuery = () => {
-  const query = useQuery({
-    queryKey: [`userInfo`],
-    queryFn: async () => await userRequest.FetchUserData(),
-  });
-  return query;
-};
-
 FetchUserData: async () => {
   try {
     const { data } = await axios.get(`user/info/me`);
@@ -111,4 +103,28 @@ FetchUserData: async () => {
     return error;
   }
 },
+```
+```javascript
+const useUserQuery = () => {
+  const query = useQuery({
+    queryKey: [`userInfo`],
+    queryFn: async () => await userRequest.FetchUserData(),
+  });
+  return query;
+};
+```
+- nav-bar에 profile component를 통해 user 정보를 캐싱한다
+```javascript
+const { data: userData, isLoading, isError, isSuccess } = useUserQuery();
+const { mutateAsync } = useUserNicknameUpdateMutation();
+
+useEffect(() => {
+  if (isSuccess && userData?.nickname.length === 0) {
+    mutateAsync(createRandomNickName());
+  }
+}, [isSuccess, userData, mutateAsync]);
+
+if (isLoading) return 'Loading...';
+
+if (isError) return 'Error...';
 ```
