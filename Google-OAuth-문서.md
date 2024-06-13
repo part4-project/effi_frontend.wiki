@@ -113,7 +113,7 @@ const useUserQuery = () => {
   return query;
 };
 ```
-- nav-bar에 profile component를 통해 user 정보를 캐싱한다
+- nav-bar의 profile component에 user 정보를 불러온다
 ```javascript
 const { data: userData, isLoading, isError, isSuccess } = useUserQuery();
 const { mutateAsync } = useUserNicknameUpdateMutation();
