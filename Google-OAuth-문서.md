@@ -42,13 +42,15 @@ window.location.href =
 https://effi.netlify.app/auth?code=4%2F0ATx3LY5UDpiCD7E_KyVn7dh5toJfEHANN...
 ```
 3) 서버에서 클라이언트에게 받은 code와 client_id, client_secret을 이용해 유저 정보를 요청한다
-4) 성공하면 로비로 페이지 이동을 하고 Cookie에 accessToken을 저장한다
+4) 성공하면 로비 페이지로 이동을 하고 Cookie에 accessToken을 저장한다, 실패하면 로그인 페이지로 이동한다
 ```javascript
 const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/user/login?code=${code}`);
+  //성공시
   if (response.status === 200) {
     const accessToken = response.headers?.authorization.split(' ')[1];
     setCookie('accessToken', accessToken);
     navigate('/');
+  //실패시
   } else {
     navigate('/login');
   }
@@ -81,7 +83,7 @@ instance.interceptors.request.use(
   },
 );
 ```
-- axios interceptor를 활용하여 response status가 401이고 accessToken이 있을 때 로그인 페이지로 이동한다<br>
+- axios interceptor를 활용하여 response status가 401이면 있을 때 로그인 페이지로 이동한다<br>
 `(401 Unauthorized : 만료되었거나 올바르지 않은 토큰 형식)`
 ```javascript
     if (error.response.status === 401) {
