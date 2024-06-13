@@ -6,7 +6,7 @@
 Client ID
 Client Secret
 승인된 JavaScript 원본: https://effi.netlify.app
-승인된 리디렉션 URI: https://effi.netlify.app
+승인된 리디렉션 URI: https://effi.netlify.app/auth
 ```
 
 <br>
@@ -37,12 +37,23 @@ window.location.href =
       '&response_type=code' +
       '&scope=email profile';
 ```
-2) 로그인에 성공하면 승인된 리디렉션 URI 뒤에 code를 가져와서 get 요청으로 서버에게 보낸다
+2) 로그인에 성공하면 승인된 리디렉션 URI`https://effi.netlify.app/auth` 뒤에 code를 가져와서 get 요청으로 서버에게 보낸다
 ```
-https://effi.netlify.app/?code=4%2F0ATx3LY5UDpiCD7E_KyVn7dh5toJfEHANN...
+https://effi.netlify.app/auth?code=4%2F0ATx3LY5UDpiCD7E_KyVn7dh5toJfEHANN...
 ```
 3) 서버에서 클라이언트에게 받은 code와 client_id, client_secret을 이용해 유저 정보를 요청한다
 4) 성공하면 로비로 페이지 이동을 하고 Cookie에 accessToken을 저장한다
+```javascript
+const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/user/login?code=${code}`);
+  if (response.status === 200) {
+    const accessToken = response.headers?.authorization.split(' ')[1];
+    setCookie('accessToken', accessToken);
+    navigate('/');
+  } else {
+    navigate('/login');
+  }
+};
+```
 <br>
 
 ## 3. Cookie
