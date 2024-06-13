@@ -102,4 +102,13 @@ const useUserQuery = () => {
   });
   return query;
 };
+
+FetchUserData: async () => {
+  try {
+    const { data } = await axios.get(`user/info/me`);
+    return data;
+  } catch (error) {
+    return error;
+  }
+},
 ```
