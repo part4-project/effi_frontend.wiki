@@ -126,3 +126,8 @@ export default useChatSocket;
   timeStamp: string, // 현재 시각 ISO 문자열 형식으로
 };
 ```
+### 현재 프로젝트에 적용된 flow
+1. 채팅방 컴포넌트에서 useChatSocket()으로 소켓 연결과 동시에 sendMessage함수 가져오기
+2. 소켓메세지 리스트를 map돌리며 채팅 컴포넌트 렌더링하면서 socket메세지를 prop으로 넘기기
+3. userHOC를 통해 socket에 userId를 이용해서 해당 유저 정보를 prop으로 넘기기
+4. 메세지 타입에 따라 본인이 보낸건지에 따라 다르게 보여지도록 UI컴포넌트 작성
