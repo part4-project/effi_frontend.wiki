@@ -11,18 +11,6 @@ Client Secret
 
 <br>
 
-### 환경 변수 (.env)
-```env
-VITE_REDIRECT_URL=https://effi.netlify.app
-VITE_SERVER_URL=http://api.effi.club
-VITE_GOOGLE_AUTH_CLIENT_ID=...
-```
-<br>
-
-### 배포 사이트
-- https://effi.netlify.app
-<br>
-
 ## 2. Google OAuth 인증
 <img src="https://github.com/part4-project/effi_frontend/assets/55544307/b4890466-4b73-4aa5-a0ed-e88f99513fdc" alt="OAuth 로그인" width="800" height="480" />
 <br>
